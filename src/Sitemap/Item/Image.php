@@ -108,4 +108,21 @@ class Image extends SitemapItem
             'geo_location' => $this->geo_location,
         ]);
     }
+
+    /**
+     * Restore the object from the route cache, which exports it with var_export().
+     *
+     * @param array<string, mixed> $properties
+     * @return static
+     */
+    public static function __set_state(array $properties): static
+    {
+        $instance = new static();
+
+        foreach ($properties as $name => $value) {
+            $instance->{$name} = $value;
+        }
+
+        return $instance;
+    }
 }
