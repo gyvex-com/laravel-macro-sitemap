@@ -43,3 +43,32 @@ it('keeps every route macro working when routes are cached', function () {
     expect($before)->toHaveCount(1)
         ->and(sitemapArrays())->toBe($before);
 });
+
+it('keeps dynamic routes working when routes are cached', function () {
+    $slugs = ['first', 'second'];
+
+    // Static, like a closure in a routes file: it is not bound to the test case.
+    Route::get('/blog/{slug}', static fn (string $slug) => $slug)
+        ->name('blog')
+        ->dynamic(static fn () => array_map(static fn (string $slug) => ['slug' => $slug], $slugs))
+        ->priority('0.5');
+
+    $before = sitemapArrays();
+
+    reloadRoutesFromCache();
+
+    $this->get('/blog/first')->assertOk()->assertSee('first');
+    expect($before)->toHaveCount(2)
+        ->and(sitemapArrays())->toBe($before);
+});
+
+it('still accepts a dynamic callback that cannot be serialized', function () {
+    // PDO instances refuse to be serialized.
+    $connection = new PDO('sqlite::memory:');
+
+    Route::get('/tags/{tag}', static fn (string $tag) => $tag)
+        ->name('tags')
+        ->dynamic(static fn () => $connection ? [['tag' => 'a']] : []);
+
+    expect(sitemapArrays())->toHaveCount(1);
+});

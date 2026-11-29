@@ -5,6 +5,7 @@ namespace GyvexCom\LaravelMacroSitemap\Macros;
 use Closure;
 use Illuminate\Routing\Route;
 use GyvexCom\LaravelMacroSitemap\Sitemap\DynamicRoute;
+use GyvexCom\LaravelMacroSitemap\Support\CacheableCallback;
 
 class RouteDynamic
 {
@@ -27,7 +28,7 @@ class RouteDynamic
                 );
             }
 
-            $this->defaults['sitemap.dynamic'] = $callback;
+            $this->defaults['sitemap.dynamic'] = CacheableCallback::wrap($callback);
             return $this;
         });
     }
