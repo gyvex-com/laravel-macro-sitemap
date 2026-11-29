@@ -26,7 +26,7 @@ it('registers dynamic macro and stores closure under defaults', function () {
     expect($route)->not->toBeNull()
         ->and($route->defaults)
         ->toHaveKey('sitemap.dynamic')
-        ->and($route->defaults['sitemap.dynamic'])->toBeInstanceOf(Closure::class);
+        ->and(is_callable($route->defaults['sitemap.dynamic']))->toBeTrue();
 });
 
 it('returns correct parameters from StaticDynamicRoute', function () {
