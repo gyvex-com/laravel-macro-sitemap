@@ -37,6 +37,8 @@ php artisan sitemap:install
 php artisan vendor:publish --tag=sitemap-config
 ```
 
+> The package does not register `/sitemap.xml` by itself: `sitemap:install` adds that route to your application. The route serves the file written by `php artisan sitemap:generate` and returns a 404 until that file exists.
+
 ---
 
 ## `🧭` How to use the sitemap package
