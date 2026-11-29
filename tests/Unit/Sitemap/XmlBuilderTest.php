@@ -55,3 +55,19 @@ it('generates standalone image <url> blocks for Image items', function () {
     expect($xml)->toContain('<image:loc>https://example.com/standalone.jpg</image:loc>');
     expect($xml)->toContain('<image:caption>Standalone Image</image:caption>');
 });
+
+it('declares the sitemap and image namespaces', function () {
+    $url = Url::make('https://example.com')->addImage(Image::make('https://example.com/hero.jpg'));
+
+    $dom = new DOMDocument();
+    $dom->loadXML(XmlBuilder::build(collect([$url])));
+
+    $root = $dom->documentElement;
+    $imageNamespace = 'http://www.google.com/schemas/sitemap-image/1.1';
+
+    expect($root->namespaceURI)->toBe('http://www.sitemaps.org/schemas/sitemap/0.9')
+        ->and($root->lookupNamespaceUri('image'))->toBe($imageNamespace)
+        ->and($root->hasAttribute('image'))->toBeFalse()
+        ->and($dom->getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc')->length)->toBe(1)
+        ->and($dom->getElementsByTagNameNS($imageNamespace, 'loc')->length)->toBe(1);
+});

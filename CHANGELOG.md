@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The sitemap now declares the `xmlns:image` namespace instead of writing an `image` attribute.
 - `php artisan route:cache` no longer breaks the application when routes use `->sitemap()`, `->priority()`, `->changefreq()`, `->lastmod()`, `->image()` or `->sitemapIndex()`.
 
 ## [1.0.0] - 2026-08-26
