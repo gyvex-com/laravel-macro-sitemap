@@ -16,9 +16,12 @@ class XmlBuilder
      */
     public static function build(Collection $items, array $options = []): string
     {
-        $xml = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset/>');
-        $xml->addAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $xml->addAttribute('xmlns:image', 'http://www.google.com/schemas/sitemap-image/1.1');
+        // Namespaces must be part of the parsed document: addAttribute() drops the xmlns:image prefix.
+        $xml = new SimpleXMLElement(
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+            .' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"/>'
+        );
 
         foreach ($items as $item) {
             if ($item instanceof Url) {
