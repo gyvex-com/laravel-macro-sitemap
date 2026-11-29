@@ -1,7 +1,7 @@
 {
     "name": "gyvex-com/laravel-macro-sitemap",
     "description": "Laravel Sitemap package to optimize your website in search engines",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "library",
     "license": "MIT",
     "require": {
